@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ClassDiagram name="main.java.it.unisa.diem.se.universityclassroomreservationapp.model.persistenza">
+  <ClassDiagramComponents>
+    <Interface name="ArchivioRepository" package="it.unisa.diem.se.universityclassroomreservationapp.model.persistenza" visibility="public" xPosition="20.0" yPosition="20.0">
+      <Methods>
+        <Method name="carica" returnType="ArchivioSnapshot" visibility="package"/>
+        <Method name="salva" returnType="void" visibility="package">
+          <Argument type="ArchivioSnapshot" name="snapshot"/>
+        </Method>
+        <Method name="esiste" returnType="boolean" visibility="package"/>
+      </Methods>
+    </Interface>
+    <Class name="ArchivioSnapshot" package="it.unisa.diem.se.universityclassroomreservationapp.model.persistenza" visibility="public" xPosition="320.0" yPosition="20.0">
+      <Fields>
+        <Field name="aule" type="List&lt;Aula&gt;" visibility="private" isFinal="true"/>
+        <Field name="docenti" type="List&lt;Docente&gt;" visibility="private" isFinal="true"/>
+        <Field name="prenotazioni" type="List&lt;Prenotazione&gt;" visibility="private" isFinal="true"/>
+        <Field name="serie" type="List&lt;SerieRicorrente&gt;" visibility="private" isFinal="true"/>
+      </Fields>
+      <Constructors>
+        <Constructor visibility="public">
+          <Argument type="Collection&lt;Aula&gt;" name="aule"/>
+          <Argument type="Collection&lt;Docente&gt;" name="docenti"/>
+          <Argument type="Collection&lt;Prenotazione&gt;" name="prenotazioni"/>
+          <Argument type="Collection&lt;SerieRicorrente&gt;" name="serie"/>
+        </Constructor>
+      </Constructors>
+      <Methods>
+        <Method name="vuoto" returnType="ArchivioSnapshot" visibility="public" isStatic="true"/>
+        <Method name="getAule" returnType="List&lt;Aula&gt;" visibility="public"/>
+        <Method name="getDocenti" returnType="List&lt;Docente&gt;" visibility="public"/>
+        <Method name="getPrenotazioni" returnType="List&lt;Prenotazione&gt;" visibility="public"/>
+        <Method name="getSerie" returnType="List&lt;SerieRicorrente&gt;" visibility="public"/>
+      </Methods>
+    </Class>
+    <Class name="BloccoArchivio" package="it.unisa.diem.se.universityclassroomreservationapp.model.persistenza" visibility="public" isFinal="true" xPosition="620.0" yPosition="20.0">
+      <Fields>
+        <Field name="canale" type="FileChannel" visibility="private" isFinal="true"/>
+        <Field name="blocco" type="FileLock" visibility="private" isFinal="true"/>
+      </Fields>
+      <Constructors>
+        <Constructor visibility="public">
+          <Argument type="Path" name="archivio"/>
+        </Constructor>
+      </Constructors>
+      <Methods>
+        <Method name="close" returnType="void" visibility="public"/>
+      </Methods>
+    </Class>
+    <Class name="GestoreArchivio" package="it.unisa.diem.se.universityclassroomreservationapp.model.persistenza" visibility="public" xPosition="920.0" yPosition="20.0">
+      <Fields>
+        <Field name="repository" type="ArchivioRepository" visibility="private" isFinal="true"/>
+        <Field name="corrente" type="ArchivioSnapshot" visibility="private"/>
+        <Field name="avvisoCaricamento" type="String" visibility="private"/>
+      </Fields>
+      <Constructors>
+        <Constructor visibility="public">
+          <Argument type="ArchivioRepository" name="repository"/>
+        </Constructor>
+      </Constructors>
+      <Methods>
+        <Method name="caricaArchivio" returnType="void" visibility="public" isSynchronized="true"/>
+        <Method name="leggiSnapshot" returnType="ArchivioSnapshot" visibility="public" isSynchronized="true"/>
+        <Method name="eseguiTransazione" returnType="void" visibility="public" isSynchronized="true">
+          <Argument type="UnaryOperator&lt;ArchivioSnapshot&gt;" name="modifica"/>
+        </Method>
+        <Method name="getAvvisoCaricamento" returnType="String" visibility="public" isSynchronized="true"/>
+      </Methods>
+    </Class>
+    <Interface name="IntGestoreArchivio" package="it.unisa.diem.se.universityclassroomreservationapp.model.persistenza" visibility="public" xPosition="1220.0" yPosition="20.0">
+      <Methods>
+        <Method name="caricaArchivio" returnType="void" visibility="package"/>
+        <Method name="leggiSnapshot" returnType="ArchivioSnapshot" visibility="package"/>
+        <Method name="eseguiTransazione" returnType="void" visibility="package">
+          <Argument type="UnaryOperator&lt;ArchivioSnapshot&gt;" name="modifica"/>
+        </Method>
+      </Methods>
+    </Interface>
+    <Class name="JsonArchivioRepository" package="it.unisa.diem.se.universityclassroomreservationapp.model.persistenza" visibility="public" xPosition="1520.0" yPosition="20.0">
+      <Fields>
+        <Field name="file" type="Path" visibility="private" isFinal="true"/>
+        <Field name="mapper" type="ObjectMapper" visibility="private" isFinal="true"/>
+        <Field name="backupPendiente" type="boolean" visibility="private"/>
+      </Fields>
+      <Constructors>
+        <Constructor visibility="public">
+          <Argument type="Path" name="file"/>
+        </Constructor>
+      </Constructors>
+      <Methods>
+        <Method name="esiste" returnType="boolean" visibility="public"/>
+        <Method name="carica" returnType="ArchivioSnapshot" visibility="public"/>
+        <Method name="verificaArray" returnType="void" visibility="private" isStatic="true">
+          <Argument type="JsonNode" name="root"/>
+          <Argument type="String" name="nome"/>
+        </Method>
+        <Method name="obbligatorio" returnType="String" visibility="private" isStatic="true">
+          <Argument type="JsonNode" name="nodo"/>
+          <Argument type="String" name="campo"/>
+        </Method>
+        <Method name="intero" returnType="int" visibility="private" isStatic="true">
+          <Argument type="JsonNode" name="nodo"/>
+          <Argument type="String" name="campo"/>
+        </Method>
+        <Method name="validaSerie" returnType="void" visibility="private" isStatic="true">
+          <Argument type="List&lt;SerieRicorrente&gt;" name="serie"/>
+          <Argument type="List&lt;Prenotazione&gt;" name="prenotazioni"/>
+        </Method>
+        <Method name="validaConflitti" returnType="void" visibility="private" isStatic="true">
+          <Argument type="List&lt;Prenotazione&gt;" name="prenotazioni"/>
+        </Method>
+        <Method name="raggruppa" returnType="void" visibility="private" isStatic="true">
+          <Argument type="Map&lt;LocalDate, Map&lt;String, List&lt;Prenotazione&gt;&gt;&gt;" name="indice"/>
+          <Argument type="LocalDate" name="data"/>
+          <Argument type="String" name="risorsa"/>
+          <Argument type="Prenotazione" name="prenotazione"/>
+        </Method>
+        <Method name="verificaGruppi" returnType="void" visibility="private" isStatic="true">
+          <Argument type="Map&lt;LocalDate, Map&lt;String, List&lt;Prenotazione&gt;&gt;&gt;" name="indice"/>
+        </Method>
+        <Method name="salva" returnType="void" visibility="public">
+          <Argument type="ArchivioSnapshot" name="snapshot"/>
+        </Method>
+        <Method name="creaJson" returnType="ObjectNode" visibility="private">
+          <Argument type="ArchivioSnapshot" name="snapshot"/>
+        </Method>
+        <Method name="chiave" returnType="String" visibility="private" isStatic="true">
+          <Argument type="String" name="valore"/>
+        </Method>
+      </Methods>
+    </Class>
+  </ClassDiagramComponents>
+  <ClassDiagramRelations>
+    <UseRelation source="it.unisa.diem.se.universityclassroomreservationapp.model.persistenza.IntGestoreArchivio" target="it.unisa.diem.se.universityclassroomreservationapp.model.persistenza.ArchivioSnapshot" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="corrente" source="it.unisa.diem.se.universityclassroomreservationapp.model.persistenza.GestoreArchivio" target="it.unisa.diem.se.universityclassroomreservationapp.model.persistenza.ArchivioSnapshot" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="it.unisa.diem.se.universityclassroomreservationapp.model.persistenza.JsonArchivioRepository" target="it.unisa.diem.se.universityclassroomreservationapp.model.persistenza.ArchivioSnapshot" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="it.unisa.diem.se.universityclassroomreservationapp.model.persistenza.GestoreArchivio" target="it.unisa.diem.se.universityclassroomreservationapp.model.persistenza.ArchivioSnapshot" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <ImplementsRelation name="&lt;&lt;implements&gt;&gt;" source="it.unisa.diem.se.universityclassroomreservationapp.model.persistenza.JsonArchivioRepository" target="it.unisa.diem.se.universityclassroomreservationapp.model.persistenza.ArchivioRepository"/>
+    <UseRelation source="it.unisa.diem.se.universityclassroomreservationapp.model.persistenza.ArchivioRepository" target="it.unisa.diem.se.universityclassroomreservationapp.model.persistenza.ArchivioSnapshot" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="repository" source="it.unisa.diem.se.universityclassroomreservationapp.model.persistenza.GestoreArchivio" target="it.unisa.diem.se.universityclassroomreservationapp.model.persistenza.ArchivioRepository" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="it.unisa.diem.se.universityclassroomreservationapp.model.persistenza.ArchivioSnapshot" target="it.unisa.diem.se.universityclassroomreservationapp.model.persistenza.ArchivioSnapshot" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <ImplementsRelation name="&lt;&lt;implements&gt;&gt;" source="it.unisa.diem.se.universityclassroomreservationapp.model.persistenza.GestoreArchivio" target="it.unisa.diem.se.universityclassroomreservationapp.model.persistenza.IntGestoreArchivio"/>
+  </ClassDiagramRelations>
+</ClassDiagram>

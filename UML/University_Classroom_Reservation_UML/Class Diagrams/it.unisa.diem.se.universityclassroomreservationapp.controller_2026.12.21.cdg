@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ClassDiagram name="main.java.it.unisa.diem.se.universityclassroomreservationapp.controller">
+  <ClassDiagramComponents>
+    <Class name="AuleController" package="it.unisa.diem.se.universityclassroomreservationapp.controller" visibility="public" xPosition="20.0" yPosition="20.0">
+      <Fields>
+        <Field name="gestore" type="IntGestoreAule" visibility="private"/>
+        <Field name="tabella" type="TableView&lt;Aula&gt;" visibility="private"/>
+        <Field name="codice" type="TableColumn&lt;Aula, String&gt;" visibility="private"/>
+        <Field name="nome" type="TableColumn&lt;Aula, String&gt;" visibility="private"/>
+        <Field name="edificio" type="TableColumn&lt;Aula, String&gt;" visibility="private"/>
+        <Field name="piano" type="TableColumn&lt;Aula, Integer&gt;" visibility="private"/>
+        <Field name="capienza" type="TableColumn&lt;Aula, Integer&gt;" visibility="private"/>
+        <Field name="fNome" type="TextField" visibility="private"/>
+        <Field name="fCodice" type="TextField" visibility="private"/>
+        <Field name="fCap" type="TextField" visibility="private"/>
+        <Field name="codiceIn" type="TextField" visibility="private"/>
+        <Field name="nomeIn" type="TextField" visibility="private"/>
+        <Field name="edificioIn" type="TextField" visibility="private"/>
+        <Field name="pianoIn" type="TextField" visibility="private"/>
+        <Field name="capienzaIn" type="TextField" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="initialize" returnType="void" visibility="private"/>
+        <Method name="setBootstrap" returnType="void" visibility="public">
+          <Argument type="AppBootstrap" name="bootstrap"/>
+        </Method>
+        <Method name="aggiorna" returnType="void" visibility="private"/>
+        <Method name="parseCapienza" returnType="Integer" visibility="private">
+          <Argument type="String" name="valore"/>
+        </Method>
+        <Method name="cerca" returnType="void" visibility="private"/>
+        <Method name="aggiungi" returnType="void" visibility="private"/>
+        <Method name="modifica" returnType="void" visibility="private"/>
+        <Method name="elimina" returnType="void" visibility="private"/>
+        <Method name="nuovo" returnType="void" visibility="private"/>
+        <Method name="pulisci" returnType="void" visibility="private"/>
+      </Methods>
+    </Class>
+    <Interface name="ControllerAware" package="it.unisa.diem.se.universityclassroomreservationapp.controller" visibility="public" xPosition="320.0" yPosition="20.0">
+      <Methods>
+        <Method name="setBootstrap" returnType="void" visibility="package">
+          <Argument type="AppBootstrap" name="bootstrap"/>
+        </Method>
+      </Methods>
+    </Interface>
+    <Class name="DialogController" package="it.unisa.diem.se.universityclassroomreservationapp.controller" visibility="public" isFinal="true" xPosition="620.0" yPosition="20.0">
+      <Fields/>
+      <Constructors>
+        <Constructor visibility="private"/>
+      </Constructors>
+      <Methods>
+        <Method name="informa" returnType="void" visibility="public" isStatic="true">
+          <Argument type="String" name="titolo"/>
+          <Argument type="String" name="messaggio"/>
+        </Method>
+        <Method name="avvisa" returnType="void" visibility="public" isStatic="true">
+          <Argument type="String" name="titolo"/>
+          <Argument type="String" name="messaggio"/>
+        </Method>
+        <Method name="mostraEsito" returnType="void" visibility="public" isStatic="true">
+          <Argument type="String" name="titolo"/>
+          <Argument type="EsitoOperazione&lt;?&gt;" name="esito"/>
+        </Method>
+        <Method name="conferma" returnType="boolean" visibility="public" isStatic="true">
+          <Argument type="String" name="titolo"/>
+          <Argument type="String" name="messaggio"/>
+        </Method>
+      </Methods>
+    </Class>
+    <Class name="DocentiController" package="it.unisa.diem.se.universityclassroomreservationapp.controller" visibility="public" xPosition="920.0" yPosition="20.0">
+      <Fields>
+        <Field name="gestore" type="IntGestoreDocenti" visibility="private"/>
+        <Field name="tabella" type="TableView&lt;Docente&gt;" visibility="private"/>
+        <Field name="email" type="TableColumn&lt;Docente, String&gt;" visibility="private"/>
+        <Field name="nome" type="TableColumn&lt;Docente, String&gt;" visibility="private"/>
+        <Field name="cognome" type="TableColumn&lt;Docente, String&gt;" visibility="private"/>
+        <Field name="fCognome" type="TextField" visibility="private"/>
+        <Field name="fEmail" type="TextField" visibility="private"/>
+        <Field name="emailIn" type="TextField" visibility="private"/>
+        <Field name="nomeIn" type="TextField" visibility="private"/>
+        <Field name="cognomeIn" type="TextField" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="initialize" returnType="void" visibility="private"/>
+        <Method name="setBootstrap" returnType="void" visibility="public">
+          <Argument type="AppBootstrap" name="bootstrap"/>
+        </Method>
+        <Method name="aggiorna" returnType="void" visibility="private"/>
+        <Method name="cerca" returnType="void" visibility="private"/>
+        <Method name="aggiungi" returnType="void" visibility="private"/>
+        <Method name="modifica" returnType="void" visibility="private"/>
+        <Method name="elimina" returnType="void" visibility="private"/>
+        <Method name="nuovo" returnType="void" visibility="private"/>
+        <Method name="pulisci" returnType="void" visibility="private"/>
+      </Methods>
+    </Class>
+    <Class name="HomeController" package="it.unisa.diem.se.universityclassroomreservationapp.controller" visibility="public" xPosition="1220.0" yPosition="20.0">
+      <Fields/>
+      <Constructors/>
+      <Methods/>
+    </Class>
+    <Class name="MainController" package="it.unisa.diem.se.universityclassroomreservationapp.controller" visibility="public" xPosition="1520.0" yPosition="20.0">
+      <Fields>
+        <Field name="content" type="StackPane" visibility="private"/>
+        <Field name="bootstrap" type="AppBootstrap" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="setBootstrap" returnType="void" visibility="public">
+          <Argument type="AppBootstrap" name="bootstrap"/>
+        </Method>
+        <Method name="mostraAvviso" returnType="void" visibility="public">
+          <Argument type="String" name="messaggio"/>
+        </Method>
+        <Method name="mostraHome" returnType="void" visibility="private"/>
+        <Method name="mostraAule" returnType="void" visibility="private"/>
+        <Method name="mostraDocenti" returnType="void" visibility="private"/>
+        <Method name="mostraPrenotazioni" returnType="void" visibility="private"/>
+        <Method name="carica" returnType="void" visibility="private">
+          <Argument type="String" name="percorso"/>
+        </Method>
+      </Methods>
+    </Class>
+    <Class name="PrenotazioniController" package="it.unisa.diem.se.universityclassroomreservationapp.controller" visibility="public" xPosition="1820.0" yPosition="20.0">
+      <Fields>
+        <Field name="gestore" type="IntGestorePrenotazioni" visibility="private"/>
+        <Field name="tabella" type="TableView&lt;Prenotazione&gt;" visibility="private"/>
+        <Field name="data" type="TableColumn&lt;Prenotazione, String&gt;" visibility="private"/>
+        <Field name="orario" type="TableColumn&lt;Prenotazione, String&gt;" visibility="private"/>
+        <Field name="aula" type="TableColumn&lt;Prenotazione, String&gt;" visibility="private"/>
+        <Field name="docente" type="TableColumn&lt;Prenotazione, String&gt;" visibility="private"/>
+        <Field name="tipo" type="TableColumn&lt;Prenotazione, String&gt;" visibility="private"/>
+        <Field name="denominazione" type="TableColumn&lt;Prenotazione, String&gt;" visibility="private"/>
+        <Field name="fAula" type="TextField" visibility="private"/>
+        <Field name="fDocente" type="TextField" visibility="private"/>
+        <Field name="aulaIn" type="TextField" visibility="private"/>
+        <Field name="docenteIn" type="TextField" visibility="private"/>
+        <Field name="denIn" type="TextField" visibility="private"/>
+        <Field name="oraIn" type="TextField" visibility="private"/>
+        <Field name="oraFine" type="TextField" visibility="private"/>
+        <Field name="dataIn" type="DatePicker" visibility="private"/>
+        <Field name="dataFine" type="DatePicker" visibility="private"/>
+        <Field name="tipoIn" type="ComboBox&lt;TipoAttivita&gt;" visibility="private"/>
+        <Field name="ricorrente" type="CheckBox" visibility="private"/>
+        <Field name="disponibilita" type="Label" visibility="private"/>
+        <Field name="auleDisponibili" type="ListView&lt;Aula&gt;" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="initialize" returnType="void" visibility="private"/>
+        <Method name="setBootstrap" returnType="void" visibility="public">
+          <Argument type="AppBootstrap" name="bootstrap"/>
+        </Method>
+        <Method name="aggiorna" returnType="void" visibility="private"/>
+        <Method name="cerca" returnType="void" visibility="private"/>
+        <Method name="disponibilita" returnType="void" visibility="private"/>
+        <Method name="salva" returnType="void" visibility="private"/>
+        <Method name="elimina" returnType="void" visibility="private"/>
+        <Method name="eliminaFuture" returnType="void" visibility="private"/>
+      </Methods>
+    </Class>
+  </ClassDiagramComponents>
+  <ClassDiagramRelations>
+    <ImplementsRelation name="&lt;&lt;implements&gt;&gt;" source="it.unisa.diem.se.universityclassroomreservationapp.controller.DocentiController" target="it.unisa.diem.se.universityclassroomreservationapp.controller.ControllerAware"/>
+    <ImplementsRelation name="&lt;&lt;implements&gt;&gt;" source="it.unisa.diem.se.universityclassroomreservationapp.controller.PrenotazioniController" target="it.unisa.diem.se.universityclassroomreservationapp.controller.ControllerAware"/>
+    <ImplementsRelation name="&lt;&lt;implements&gt;&gt;" source="it.unisa.diem.se.universityclassroomreservationapp.controller.AuleController" target="it.unisa.diem.se.universityclassroomreservationapp.controller.ControllerAware"/>
+  </ClassDiagramRelations>
+</ClassDiagram>

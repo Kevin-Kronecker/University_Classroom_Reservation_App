@@ -33,3 +33,6 @@ desktop.ini
 # Log e file temporanei
 *.log
 *.tmp
+
+# Blocco temporaneo dell’archivio durante l’esecuzione
+*.lock
