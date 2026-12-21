@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.universityclassroomreservationapp.controller.HomeController" alignment="CENTER" spacing="18">
+    <Label text="Gestione delle aule universitarie" styleClass="page-title"/>
+    <Label text="Seleziona una delle aree dalla barra di navigazione per iniziare."/>
+</VBox>

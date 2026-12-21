@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fitToWidth="true" hbarPolicy="NEVER"
+            fx:controller="it.unisa.diem.se.universityclassroomreservationapp.controller.AuleController">
+    <content>
+        <VBox spacing="10" styleClass="page" prefWidth="1100">
+            <Label text="Gestione Aule" styleClass="page-title"/>
+            <HBox spacing="8">
+                <TextField fx:id="fNome" promptText="Nome contiene..." HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="fCodice" promptText="Codice esatto" HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="fCap" promptText="Capienza minima" HBox.hgrow="ALWAYS"/>
+                <Button text="Cerca" onAction="#cerca"/>
+            </HBox>
+            <TableView fx:id="tabella" prefHeight="330" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="codice" text="Codice" prefWidth="130"/>
+                    <TableColumn fx:id="nome" text="Nome" prefWidth="260"/>
+                    <TableColumn fx:id="edificio" text="Edificio" prefWidth="260"/>
+                    <TableColumn fx:id="piano" text="Piano" prefWidth="120"/>
+                    <TableColumn fx:id="capienza" text="Capienza" prefWidth="140"/>
+                </columns>
+            </TableView>
+            <Label text="Dati aula (selezionare una riga per modificare; il codice resta immutabile)" styleClass="section-title"/>
+            <GridPane hgap="8" vgap="8">
+                <Label text="Codice" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="codiceIn" promptText="Codice" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Nome" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <TextField fx:id="nomeIn" promptText="Nome" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                <Label text="Edificio" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="edificioIn" promptText="Edificio" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Piano" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <TextField fx:id="pianoIn" promptText="Piano" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                <Label text="Capienza" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="capienzaIn" promptText="Capienza" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+            <HBox spacing="8">
+                <Button text="Inserisci" onAction="#aggiungi"/>
+                <Button text="Modifica selezionata" onAction="#modifica"/>
+                <Button text="Elimina selezionata" onAction="#elimina"/>
+                <Button text="Nuovo / Pulisci" onAction="#nuovo"/>
+            </HBox>
+        </VBox>
+    </content>
+</ScrollPane>

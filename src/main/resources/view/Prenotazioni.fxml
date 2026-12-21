@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fitToWidth="true" hbarPolicy="NEVER"
+            fx:controller="it.unisa.diem.se.universityclassroomreservationapp.controller.PrenotazioniController">
+    <content>
+        <VBox spacing="9" styleClass="page">
+            <Label text="Prenotazioni" styleClass="page-title"/>
+            <HBox spacing="8">
+                <TextField fx:id="fAula" promptText="Codice aula" HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="fDocente" promptText="E-mail docente" HBox.hgrow="ALWAYS"/>
+                <Button text="Filtra" onAction="#cerca"/>
+                <Button text="Cancella selezionata" onAction="#elimina"/>
+                <Button text="Cancella da questa data in poi" onAction="#eliminaFuture"/>
+            </HBox>
+            <TableView fx:id="tabella" prefHeight="260" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="data" text="Data" prefWidth="115"/>
+                    <TableColumn fx:id="orario" text="Orario" prefWidth="120"/>
+                    <TableColumn fx:id="aula" text="Aula" prefWidth="90"/>
+                    <TableColumn fx:id="docente" text="Docente" prefWidth="190"/>
+                    <TableColumn fx:id="tipo" text="Attività" prefWidth="110"/>
+                    <TableColumn fx:id="denominazione" text="Denominazione" prefWidth="280"/>
+                </columns>
+            </TableView>
+            <Label text="Nuova prenotazione" styleClass="section-title"/>
+            <GridPane hgap="8" vgap="7">
+                <Label text="Codice aula" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="aulaIn" promptText="Codice aula" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="E-mail docente" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <TextField fx:id="docenteIn" promptText="E-mail docente" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                <Label text="Tipo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="tipoIn" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Denominazione" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <TextField fx:id="denIn" promptText="Denominazione" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                <Label text="Data inizio" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="dataIn" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Ora inizio" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                <TextField fx:id="oraIn" promptText="09:00" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+                <Label text="Ora fine" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="oraFine" promptText="11:00" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <CheckBox fx:id="ricorrente" text="Ripeti settimanalmente" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                <Label text="Data termine" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="dataFine" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            </GridPane>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <VBox spacing="5">
+                    <Button text="Verifica aule libere" onAction="#disponibilita"/>
+                    <Label fx:id="disponibilita" text="La ricerca mostrerà qui le aule disponibili." wrapText="true"/>
+                </VBox>
+                <ListView fx:id="auleDisponibili" prefWidth="390" prefHeight="76" HBox.hgrow="ALWAYS"/>
+                <Button text="Registra prenotazione" onAction="#salva"/>
+            </HBox>
+        </VBox>
+    </content>
+</ScrollPane>

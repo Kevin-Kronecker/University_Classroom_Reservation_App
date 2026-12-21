@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fitToWidth="true" hbarPolicy="NEVER"
+            fx:controller="it.unisa.diem.se.universityclassroomreservationapp.controller.DocentiController">
+    <content>
+        <VBox spacing="10" styleClass="page">
+            <Label text="Gestione Docenti" styleClass="page-title"/>
+            <HBox spacing="8">
+                <TextField fx:id="fCognome" promptText="Cognome contiene..." HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="fEmail" promptText="E-mail esatta" HBox.hgrow="ALWAYS"/>
+                <Button text="Cerca" onAction="#cerca"/>
+            </HBox>
+            <TableView fx:id="tabella" prefHeight="350" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="email" text="E-mail" prefWidth="360"/>
+                    <TableColumn fx:id="nome" text="Nome" prefWidth="250"/>
+                    <TableColumn fx:id="cognome" text="Cognome" prefWidth="250"/>
+                </columns>
+            </TableView>
+            <Label text="Dati docente (selezionare una riga per modificare; l'e-mail resta immutabile)" styleClass="section-title"/>
+            <GridPane hgap="8" vgap="8">
+                <Label text="E-mail" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="emailIn" promptText="E-mail" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Nome" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <TextField fx:id="nomeIn" promptText="Nome" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                <Label text="Cognome" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="cognomeIn" promptText="Cognome" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+            <HBox spacing="8">
+                <Button text="Inserisci" onAction="#aggiungi"/>
+                <Button text="Modifica selezionato" onAction="#modifica"/>
+                <Button text="Elimina selezionato" onAction="#elimina"/>
+                <Button text="Nuovo / Pulisci" onAction="#nuovo"/>
+            </HBox>
+        </VBox>
+    </content>
+</ScrollPane>

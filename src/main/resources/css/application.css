@@ -1,0 +1,9 @@
+.root { -fx-font-family: "Segoe UI", Arial; -fx-background-color: #f4f6fa; }
+.topbar { -fx-padding: 18 24 14 24; -fx-spacing: 12; -fx-background-color: #172b4d; }
+.app-title { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white; }
+.topbar .button { -fx-background-color: #ffffff; -fx-text-fill: #172b4d; -fx-font-weight: bold; }
+.page { -fx-padding: 22; }
+.page-title { -fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: #172b4d; }
+.section-title { -fx-font-size: 16px; -fx-font-weight: bold; }
+.button { -fx-cursor: hand; }
+.table-view { -fx-background-radius: 6; }

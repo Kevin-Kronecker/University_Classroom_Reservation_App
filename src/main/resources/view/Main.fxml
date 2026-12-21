@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.universityclassroomreservationapp.controller.MainController" prefWidth="1280" prefHeight="720">
+    <top>
+        <VBox styleClass="topbar">
+            <Label text="University Classroom Reservation App" styleClass="app-title"/>
+            <HBox spacing="10">
+                <Button text="Home" onAction="#mostraHome"/>
+                <Button text="Aule" onAction="#mostraAule"/>
+                <Button text="Docenti" onAction="#mostraDocenti"/>
+                <Button text="Prenotazioni" onAction="#mostraPrenotazioni"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <StackPane fx:id="content"/>
+    </center>
+</BorderPane>
