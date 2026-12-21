@@ -1,0 +1,40 @@
+@startuml gestione-docenti
+' University Classroom Reservation App
+' Requirements Engineering - sezione 4.1, Figura 2
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle stickman
+skinparam usecase {
+  BackgroundColor #EEF4FB
+  BorderColor #315B7D
+  ArrowColor #526575
+}
+
+actor "Operatore di\nDipartimento" as Operatore
+actor "File System\nLocale" as FileSystem
+
+rectangle "Gestione Docenti" {
+  usecase "UC-06: Inserimento Docente" as UC06
+  usecase "UC-07: Modifica Docente" as UC07
+  usecase "UC-08: Cancellazione Docente" as UC08
+  usecase "UC-09: Visualizza Lista Docenti" as UC09
+  usecase "UC-10: Ricerca Docenti" as UC10
+  usecase "UC-18: Salvataggio Archivio su File" as UC18
+}
+
+Operatore -- UC06
+Operatore -- UC07
+Operatore -- UC08
+Operatore -- UC09
+Operatore -- UC10
+
+' Ogni operazione che modifica l'archivio include il salvataggio.
+UC06 ..> UC18 : <<include>>
+UC07 ..> UC18 : <<include>>
+UC08 ..> UC18 : <<include>>
+
+FileSystem -- UC18
+
+@enduml

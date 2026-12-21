@@ -1,0 +1,66 @@
+@startuml
+title UC-15 / UC-16 - Cancellazione di prenotazioni
+
+autonumber
+
+actor Operatore
+boundary "PrenotazioniView" as View
+control "PrenotazioniController" as Controller
+control "GestorePrenotazioni" as Gestore
+control "GestoreArchivio" as Archivio
+database "JsonArchivioRepository" as Repository
+
+Operatore -> View : Seleziona una prenotazione
+View -> Controller : richiediCancellazione(id)
+
+Controller -> View : Richiedi modalità di cancellazione
+Operatore -> View : Seleziona modalità
+
+alt Cancellazione singola
+    View -> Controller : cancellaSingola(id)
+    Controller -> Gestore : rimuoviPrenotazione(id)
+
+    Gestore -> Gestore : Individua occorrenza
+    Gestore -> Gestore : Rimuove solo la prenotazione selezionata
+
+else Cancellazione delle occorrenze future
+    Operatore -> View : Seleziona data di decorrenza
+    View -> Controller : cancellaFuture(serieId, data)
+    Controller -> Gestore : rimuoviOccorrenzeFuture(serieId, data)
+
+    Gestore -> Gestore : Individua le occorrenze\ncon data >= data selezionata
+    Gestore -> Gestore : Rimuove le occorrenze individuate
+
+    alt Esistono occorrenze precedenti
+        Gestore -> Gestore : Mantiene le occorrenze precedenti
+        Gestore -> Gestore : Aggiorna dataTermine della serie
+    else Nessuna occorrenza precedente
+        Gestore -> Gestore : Rimuove metadato della serie
+    end
+end
+
+Gestore -> Archivio : eseguiTransazione(nuovo stato)
+activate Archivio
+
+Archivio -> Repository : salva(snapshot candidato)
+activate Repository
+Repository --> Archivio : Esito salvataggio
+deactivate Repository
+
+alt Salvataggio riuscito
+    Archivio -> Archivio : Pubblica nuovo snapshot
+    Archivio --> Gestore : Transazione completata
+    Gestore --> Controller : Esito positivo
+    Controller --> View : Aggiorna elenco
+    View --> Operatore : Conferma cancellazione
+else Salvataggio fallito
+    Archivio -> Archivio : Scarta stato candidato
+    Archivio --> Gestore : Errore di persistenza
+    Gestore --> Controller : Esito negativo
+    Controller --> View : Mostra errore
+    View --> Operatore : Cancellazione non completata
+end
+
+deactivate Archivio
+
+@enduml

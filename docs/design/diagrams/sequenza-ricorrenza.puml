@@ -1,0 +1,65 @@
+@startuml
+title UC-13 - Inserimento di una serie ricorrente
+
+autonumber
+
+actor Operatore
+boundary "PrenotazioniView" as View
+control "PrenotazioniController" as Controller
+control "GestorePrenotazioni" as Gestore
+entity "SerieRicorrente" as Serie
+entity "Prenotazione" as Prenotazione
+control "GestoreArchivio" as Archivio
+database "JsonArchivioRepository" as Repository
+
+Operatore -> View : Inserisce i dati della prenotazione
+Operatore -> View : Seleziona ricorrenza settimanale\ne data termine
+Operatore -> View : Conferma
+
+View -> Controller : inserisciSerieRicorrente(dati)
+Controller -> Gestore : inserisciSerieRicorrente(dati)
+
+activate Gestore
+
+Gestore -> Gestore : Valida i dati comuni
+Gestore -> Serie : Crea serie ricorrente
+Gestore -> Serie : Genera date ogni 7 giorni\nfino alla data termine inclusa
+
+loop Per ogni data generata
+    Gestore -> Prenotazione : Crea occorrenza
+    Gestore -> Gestore : Verifica conflitto aula e docente
+end
+
+alt Almeno un'occorrenza è in conflitto
+    Gestore --> Controller : Esito negativo + date in conflitto
+    Controller --> View : Mostra date non disponibili
+    View --> Operatore : Serie non inserita\nNessuna modifica effettuata
+else Tutte le occorrenze sono valide
+    Gestore -> Archivio : eseguiTransazione(serie + occorrenze)
+    activate Archivio
+
+    Archivio -> Repository : salva(snapshot candidato)
+    activate Repository
+    Repository --> Archivio : Esito salvataggio
+    deactivate Repository
+
+    alt Salvataggio riuscito
+        Archivio -> Archivio : Pubblica snapshot in memoria
+        Archivio --> Gestore : Transazione completata
+        Gestore --> Controller : Esito positivo
+        Controller --> View : Aggiorna elenco
+        View --> Operatore : Serie inserita correttamente
+    else Salvataggio fallito
+        Archivio -> Archivio : Scarta snapshot candidato
+        Archivio --> Gestore : Errore di persistenza
+        Gestore --> Controller : Esito negativo
+        Controller --> View : Mostra errore
+        View --> Operatore : Serie non registrata
+    end
+
+    deactivate Archivio
+end
+
+deactivate Gestore
+
+@enduml

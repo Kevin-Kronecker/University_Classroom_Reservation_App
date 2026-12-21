@@ -1,0 +1,279 @@
+@startuml
+title University Classroom Reservation App - Diagramma delle classi
+
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+
+' =========================
+' MODEL - AULE
+' =========================
+package "model.aule" {
+
+    class Aula {
+        - codice : String
+        - nome : String
+        - edificio : String
+        - piano : int
+        - capienza : int
+        --
+        + getCodice() : String
+        + getNome() : String
+        + getEdificio() : String
+        + getPiano() : int
+        + getCapienza() : int
+    }
+
+    class FiltroAule {
+        - codice : String
+        - nome : String
+        - capienzaMinima : Integer
+    }
+
+    interface IntGestoreAule {
+        + inserisciAula(codice, nome, edificio, piano, capienza)
+        + modificaAula(codice, nuovoNome, nuovoEdificio, nuovoPiano, nuovaCapienza)
+        + rimuoviAula(codice)
+        + getAule()
+        + cercaAule(filtro)
+        + getAulaConCodice(codice)
+    }
+
+    class GestoreAule {
+        + inserisciAula(...)
+        + modificaAula(...)
+        + rimuoviAula(...)
+        + getAule()
+        + cercaAule(filtro)
+        + getAulaConCodice(codice)
+    }
+
+    IntGestoreAule <|.. GestoreAule
+    GestoreAule ..> Aula
+    GestoreAule ..> FiltroAule
+}
+
+' =========================
+' MODEL - DOCENTI
+' =========================
+package "model.docenti" {
+
+    class Docente {
+        - email : String
+        - nome : String
+        - cognome : String
+        --
+        + getEmail() : String
+        + getNome() : String
+        + getCognome() : String
+    }
+
+    class FiltroDocenti {
+        - cognome : String
+        - email : String
+    }
+
+    interface IntGestoreDocenti {
+        + inserisciDocente(email, nome, cognome)
+        + modificaDocente(email, nuovoNome, nuovoCognome)
+        + rimuoviDocente(email)
+        + getDocentiOrdinati()
+        + cercaDocenti(filtro)
+        + getDocenteConEmail(email)
+    }
+
+    class GestoreDocenti {
+        + inserisciDocente(...)
+        + modificaDocente(...)
+        + rimuoviDocente(...)
+        + getDocentiOrdinati()
+        + cercaDocenti(filtro)
+        + getDocenteConEmail(email)
+    }
+
+    IntGestoreDocenti <|.. GestoreDocenti
+    GestoreDocenti ..> Docente
+    GestoreDocenti ..> FiltroDocenti
+}
+
+' =========================
+' MODEL - PRENOTAZIONI
+' =========================
+package "model.prenotazioni" {
+
+    class Prenotazione {
+        - id : UUID
+        - serieId : UUID
+        - aula : Aula
+        - docente : Docente
+        - tipoAttivita : TipoAttivita
+        - denominazione : String
+        - data : LocalDate
+        - oraInizio : LocalTime
+        - oraFine : LocalTime
+    }
+
+    class SerieRicorrente {
+        - id : UUID
+        - dataInizio : LocalDate
+        - dataTermine : LocalDate
+    }
+
+    enum TipoAttivita {
+        LEZIONE
+        ESAME
+        SEMINARIO
+        ALTRO
+    }
+
+    class FiltroPrenotazioni {
+        - dataInizio : LocalDate
+        - dataFine : LocalDate
+        - aula : Aula
+        - docente : Docente
+        - tipoAttivita : TipoAttivita
+    }
+
+    interface IntGestorePrenotazioni {
+        + verificaDisponibilita(...)
+        + inserisciPrenotazione(...)
+        + inserisciSerieRicorrente(...)
+        + getPrenotazioni(...)
+        + cercaPrenotazioni(filtro)
+        + rimuoviPrenotazione(id)
+        + rimuoviOccorrenzeFuture(serieId, data)
+    }
+
+    class GestorePrenotazioni {
+        + verificaDisponibilita(...)
+        + inserisciPrenotazione(...)
+        + inserisciSerieRicorrente(...)
+        + getPrenotazioni(...)
+        + cercaPrenotazioni(filtro)
+        + rimuoviPrenotazione(id)
+        + rimuoviOccorrenzeFuture(serieId, data)
+    }
+
+    IntGestorePrenotazioni <|.. GestorePrenotazioni
+    GestorePrenotazioni ..> Prenotazione
+    GestorePrenotazioni ..> SerieRicorrente
+    GestorePrenotazioni ..> FiltroPrenotazioni
+
+    Prenotazione "*" --> "1" Aula
+    Prenotazione "*" --> "1" Docente
+    Prenotazione "*" --> "1" TipoAttivita
+    SerieRicorrente "1" ..> "0..*" Prenotazione : raggruppa tramite serieId
+}
+
+' =========================
+' MODEL - PERSISTENZA
+' =========================
+package "model.persistenza" {
+
+    class Archivio {
+        - aule : List<Aula>
+        - docenti : List<Docente>
+        - prenotazioni : List<Prenotazione>
+    }
+
+    class ArchivioSnapshot {
+        - versione : int
+        - archivio : Archivio
+    }
+
+    interface ArchivioRepository {
+        + carica() : ArchivioSnapshot
+        + salva(snapshot)
+    }
+
+    class JsonArchivioRepository {
+        - percorsoArchivio : Path
+        + carica() : ArchivioSnapshot
+        + salva(snapshot)
+    }
+
+    class GestoreArchivio {
+        - repository : ArchivioRepository
+        - statoCorrente : ArchivioSnapshot
+        + caricaArchivio()
+        + eseguiTransazione(...)
+        + ottieniSnapshot()
+    }
+
+    ArchivioRepository <|.. JsonArchivioRepository
+    GestoreArchivio --> ArchivioRepository
+    GestoreArchivio --> ArchivioSnapshot
+    ArchivioSnapshot --> Archivio
+    Archivio o-- "0..*" Aula
+    Archivio o-- "0..*" Docente
+    Archivio o-- "0..*" Prenotazione
+}
+
+' =========================
+' CONTROLLER
+' =========================
+package "controller" {
+
+    class MainController
+    class NavigazioneController
+    class AuleController
+    class DocentiController
+    class PrenotazioniController
+    class PrenotazioneFormController
+    class DialogController
+}
+
+AuleController ..> IntGestoreAule
+DocentiController ..> IntGestoreDocenti
+PrenotazioniController ..> IntGestorePrenotazioni
+
+MainController ..> NavigazioneController
+PrenotazioniController ..> PrenotazioneFormController
+PrenotazioniController ..> DialogController
+AuleController ..> DialogController
+DocentiController ..> DialogController
+
+' =========================
+' AVVIO
+' =========================
+class MainApp
+class AppBootstrap
+
+MainApp ..> AppBootstrap
+AppBootstrap ..> GestoreArchivio
+AppBootstrap ..> GestoreAule
+AppBootstrap ..> GestoreDocenti
+AppBootstrap ..> GestorePrenotazioni
+
+note right of Prenotazione
+  Oggetto immutabile.
+  oraInizio < oraFine.
+  Non attraversa la mezzanotte.
+  Intervallo [inizio, fine).
+end note
+
+note right of SerieRicorrente
+  Occorrenze settimanali:
+  una ogni 7 giorni.
+  Data finale inclusiva.
+end note
+
+note bottom of GestoreArchivio
+  Lo stato candidato viene pubblicato
+  in memoria solo dopo il salvataggio
+  riuscito sul repository.
+end note
+
+note bottom of GestoreAule
+  La cancellazione è bloccata
+  se esistono prenotazioni collegate.
+  Il codice aula è immutabile.
+end note
+
+note bottom of GestoreDocenti
+  La cancellazione è bloccata
+  se esistono prenotazioni collegate.
+  L'e-mail è immutabile.
+end note
+
+@enduml

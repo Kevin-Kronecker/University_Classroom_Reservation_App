@@ -1,0 +1,40 @@
+@startuml gestione-aule
+' University Classroom Reservation App
+' Requirements Engineering - sezione 4.1, Figura 1
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle stickman
+skinparam usecase {
+  BackgroundColor #EEF4FB
+  BorderColor #315B7D
+  ArrowColor #526575
+}
+
+actor "Operatore di\nDipartimento" as Operatore
+actor "File System\nLocale" as FileSystem
+
+rectangle "Gestione Aule" {
+  usecase "UC-01: Inserimento Aula" as UC01
+  usecase "UC-02: Modifica Aula" as UC02
+  usecase "UC-03: Cancellazione Aula" as UC03
+  usecase "UC-04: Visualizza Lista Aule" as UC04
+  usecase "UC-05: Ricerca Aule" as UC05
+  usecase "UC-18: Salvataggio Archivio su File" as UC18
+}
+
+Operatore -- UC01
+Operatore -- UC02
+Operatore -- UC03
+Operatore -- UC04
+Operatore -- UC05
+
+' Ogni operazione che modifica l'archivio include il salvataggio.
+UC01 ..> UC18 : <<include>>
+UC02 ..> UC18 : <<include>>
+UC03 ..> UC18 : <<include>>
+
+FileSystem -- UC18
+
+@enduml

@@ -1,0 +1,47 @@
+@startuml gestione-prenotazioni-persistenza
+' University Classroom Reservation App
+' Requirements Engineering - sezione 4.1, Figura 3
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle stickman
+skinparam usecase {
+  BackgroundColor #EEF4FB
+  BorderColor #315B7D
+  ArrowColor #526575
+}
+
+actor "Operatore di\nDipartimento" as Operatore
+actor "File System\nLocale" as FileSystem
+
+rectangle "Gestione Prenotazioni e Persistenza" {
+  usecase "UC-11: Ricerca Aule Libere" as UC11
+  usecase "UC-12: Inserimento Prenotazione Singola" as UC12
+  usecase "UC-13: Inserimento Prenotazione Ricorrente" as UC13
+  usecase "UC-14: Visualizza e Filtra Prenotazioni" as UC14
+  usecase "UC-15: Cancella Prenotazione Singola" as UC15
+  usecase "UC-16: Cancella Occorrenze Future Serie" as UC16
+  usecase "UC-17: Caricamento Archivio da File" as UC17
+  usecase "UC-18: Salvataggio Archivio su File" as UC18
+}
+
+Operatore -- UC11
+Operatore -- UC12
+Operatore -- UC13
+Operatore -- UC14
+Operatore -- UC15
+Operatore -- UC16
+Operatore -- UC17 : avvio
+
+' Le operazioni che modificano l'archivio includono il salvataggio.
+UC12 ..> UC18 : <<include>>
+UC13 ..> UC18 : <<include>>
+UC15 ..> UC18 : <<include>>
+UC16 ..> UC18 : <<include>>
+
+' Il File System Locale partecipa al caricamento e al salvataggio.
+FileSystem -- UC17
+FileSystem -- UC18
+
+@enduml

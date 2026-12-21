@@ -1,0 +1,60 @@
+@startuml
+title UC-12 - Inserimento di una prenotazione singola
+
+autonumber
+
+actor Operatore
+boundary "PrenotazioniView" as View
+control "PrenotazioniController" as Controller
+control "GestorePrenotazioni" as Gestore
+control "GestoreArchivio" as Archivio
+database "JsonArchivioRepository" as Repository
+
+Operatore -> View : Compila il modulo\n(data, orari, aula, docente, attività)
+Operatore -> View : Conferma inserimento
+
+View -> Controller : inserisciPrenotazione(dati)
+
+Controller -> Gestore : inserisciPrenotazione(dati)
+
+activate Gestore
+
+Gestore -> Gestore : Valida i dati
+Gestore -> Gestore : Verifica oraInizio < oraFine
+Gestore -> Gestore : Risolve aula e docente
+
+Gestore -> Gestore : Controlla conflitti\nper aula e docente
+
+alt Dati non validi o conflitto presente
+    Gestore --> Controller : EsitoOperazione negativo
+    Controller --> View : Mostra errore
+    View --> Operatore : Visualizza motivazione
+else Prenotazione valida
+    Gestore -> Archivio : eseguiTransazione(nuovo stato)
+    activate Archivio
+
+    Archivio -> Repository : salva(snapshot candidato)
+    activate Repository
+    Repository --> Archivio : Esito salvataggio
+    deactivate Repository
+
+    alt Salvataggio riuscito
+        Archivio -> Archivio : Pubblica nuovo snapshot in memoria
+        Archivio --> Gestore : Transazione completata
+        Gestore --> Controller : Esito positivo
+        Controller --> View : Aggiorna elenco prenotazioni
+        View --> Operatore : Conferma inserimento
+    else Salvataggio fallito
+        Archivio -> Archivio : Scarta stato candidato
+        Archivio --> Gestore : Errore di persistenza
+        Gestore --> Controller : Esito negativo
+        Controller --> View : Mostra errore di salvataggio
+        View --> Operatore : Visualizza errore
+    end
+
+    deactivate Archivio
+end
+
+deactivate Gestore
+
+@enduml
